@@ -1,0 +1,26 @@
+services:
+  backend:
+    build:
+      context: ./fastigo.ai
+    container_name: fastigo-backend
+    ports:
+      - "4000:4000"
+    env_file:
+      - ./fastigo.ai/.env
+    depends_on:
+      - redis
+
+  frontend:
+    build:
+      context: ./fastigo-frontend
+    container_name: fastigo-frontend
+    ports:
+      - "3000:80"
+    depends_on:
+      - backend
+
+  redis:
+    image: redis:latest
+    container_name: fastigo-redis
+    ports:
+      - "6379:6379"
